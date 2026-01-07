@@ -1,0 +1,170 @@
+% ucsf-colors.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ucsf-colors}[2026/01/07 UCSF brand colors]
+
+% ---------------------------------
+% Dependencies
+% ---------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{xparse}
+
+% ---------------------------------
+% expl3 setup
+% ---------------------------------
+\ExplSyntaxOn
+
+% Sequence holding user-facing color names
+\seq_new:N \g_ucsf_color_seq
+
+% ---------------------------------
+% Color registration
+% ---------------------------------
+% #1 = user-facing name (lowercase)
+% #2 = xcolor color name
+\cs_new_protected:Npn \ucsf_register_color:nn #1 #2
+  {
+    % map user name -> xcolor name
+    \cs_new:cpn { g_ucsf_color_#1 } { #2 }
+
+    % record name for error messages
+    \seq_if_in:NnF \g_ucsf_color_seq { #1 }
+      { \seq_put_right:Nn \g_ucsf_color_seq { #1 } }
+  }
+
+% ---------------------------------
+% Sorted color list for error messages
+% ---------------------------------
+\cs_new:Npn \ucsf_color_list_sorted:
+  {
+    \seq_sort:Nn \g_ucsf_color_seq
+      { \str_compare:nnTF { ##1 } { ##2 } }
+    \seq_use:Nn \g_ucsf_color_seq { ,~ }
+  }
+
+% ---------------------------------
+% UCSF brand color definitions
+% ---------------------------------
+\definecolor{ucsf-navy}{RGB}{5,32,73}
+\ucsf_register_color:nn {navy} {ucsf-navy}
+\ucsf_register_color:nn {a1-navy} {ucsf-navy}
+\ucsf_register_color:nn {a1} {ucsf-navy}
+
+\definecolor{ucsf-blue}{RGB}{23,140,203}
+\ucsf_register_color:nn {blue} {ucsf-blue}
+\ucsf_register_color:nn {b3-blue} {ucsf-blue}
+\ucsf_register_color:nn {b3} {ucsf-blue}
+
+\definecolor{ucsf-teal}{RGB}{22,160,172}
+\ucsf_register_color:nn {teal} {ucsf-teal}
+\ucsf_register_color:nn {c3-teal} {ucsf-teal}
+\ucsf_register_color:nn {c3} {ucsf-teal}
+
+\definecolor{ucsf-green}{RGB}{50,160,62}
+\ucsf_register_color:nn {green} {ucsf-green}
+\ucsf_register_color:nn {d3-green} {ucsf-green}
+\ucsf_register_color:nn {d3} {ucsf-green}
+
+\definecolor{ucsf-purple}{RGB}{108,98,208}
+\ucsf_register_color:nn {purple} {ucsf-purple}
+\ucsf_register_color:nn {f3-purple} {ucsf-purple}
+\ucsf_register_color:nn {f3} {ucsf-purple}
+
+\definecolor{ucsf-violet}{RGB}{162,56,186}
+\ucsf_register_color:nn {violet} {ucsf-violet}
+\ucsf_register_color:nn {g3-violet} {ucsf-violet}
+\ucsf_register_color:nn {g3} {ucsf-violet}
+
+\definecolor{ucsf-magenta}{RGB}{196,40,130}
+\ucsf_register_color:nn {magenta} {ucsf-magenta}
+\ucsf_register_color:nn {h3-magenta} {ucsf-magenta}
+\ucsf_register_color:nn {h3} {ucsf-magenta}
+
+\definecolor{ucsf-chartreuse}{RGB}{132,194,52}
+\ucsf_register_color:nn {chartreuse} {ucsf-chartreuse}
+\ucsf_register_color:nn {e3-chartreuse} {ucsf-chartreuse}
+\ucsf_register_color:nn {e3} {ucsf-chartreuse}
+
+\definecolor{ucsf-yosemite}{RGB}{138,140,227}
+\ucsf_register_color:nn {yosemite} {ucsf-yosemite}
+\ucsf_register_color:nn {f4-yosemite} {ucsf-yosemite}
+\ucsf_register_color:nn {f4} {ucsf-yosemite}
+
+\definecolor{ucsf-point-reyes}{RGB}{180,220,85}
+\ucsf_register_color:nn {point-reyes} {ucsf-point-reyes}
+\ucsf_register_color:nn {e4-point-reyes} {ucsf-point-reyes}
+\ucsf_register_color:nn {e4} {ucsf-point-reyes}
+
+\definecolor{ucsf-gray}{RGB}{209,211,211}
+\ucsf_register_color:nn {gray} {ucsf-gray}
+\ucsf_register_color:nn {k3-gray} {ucsf-gray}
+\ucsf_register_color:nn {k3} {ucsf-gray}
+
+\definecolor{ucsf-cool-gray}{RGB}{180,185,191}
+\ucsf_register_color:nn {cool-gray} {ucsf-cool-gray}
+\ucsf_register_color:nn {j3-cool-gray} {ucsf-cool-gray}
+\ucsf_register_color:nn {j3} {ucsf-cool-gray}
+
+\definecolor{ucsf-blue-gray}{RGB}{80,99,128}
+\ucsf_register_color:nn {blue-gray} {ucsf-blue-gray}
+\ucsf_register_color:nn {i3-blue-gray} {ucsf-blue-gray}
+\ucsf_register_color:nn {i3} {ucsf-blue-gray}
+
+\definecolor{ucsf-white}{RGB}{255,255,255}
+\ucsf_register_color:nn {white} {ucsf-white}
+
+\definecolor{ucsf-black}{RGB}{0,0,0}
+\ucsf_register_color:nn {black} {ucsf-black}
+
+\definecolor{ucsf-cta-blue}{RGB}{0,107,233}
+\ucsf_register_color:nn {cta-blue} {ucsf-cta-blue}
+\ucsf_register_color:nn {a3-cta-blue} {ucsf-cta-blue}
+\ucsf_register_color:nn {a3} {ucsf-cta-blue}
+
+\definecolor{ucsf-yellow}{RGB}{254,184,10}
+\ucsf_register_color:nn {yellow} {ucsf-yellow}
+\ucsf_register_color:nn {l3-yellow} {ucsf-yellow}
+\ucsf_register_color:nn {l3} {ucsf-yellow}
+
+\definecolor{ucsf-orange}{RGB}{250,110,30} % There's a typo on the brand site for this color's B value, I think.
+\ucsf_register_color:nn {orange} {ucsf-orange}
+\ucsf_register_color:nn {m3-orange} {ucsf-orange}
+\ucsf_register_color:nn {m3} {ucsf-orange}
+
+\definecolor{ucsf-red}{RGB}{230,16,72}
+\ucsf_register_color:nn {red} {ucsf-red}
+\ucsf_register_color:nn {n3-red} {ucsf-red}
+\ucsf_register_color:nn {n3} {ucsf-red}
+
+% ---------------------------------
+% Error message
+% ---------------------------------
+\cs_new_protected:Npn \ucsf_color_error:n #1
+  {
+    \PackageError{ucsf-colors}
+      {Unknown UCSF color `#1`}
+      {Available colors: \ucsf_color_list_sorted:}
+  }
+
+% ---------------------------------
+% Main user command
+% \ucsfcolor[color]{text}
+% ---------------------------------
+\NewDocumentCommand{\ucsfcolor}{O{} m}
+  {
+    \tl_set:Nx \l_tmpa_tl { \tl_lower_case:n { #1 } }
+
+    \cs_if_exist:cTF { g_ucsf_color_\l_tmpa_tl }
+      {
+        {
+          \color{\csname g_ucsf_color_\l_tmpa_tl\endcsname}
+          #2
+        }
+      }
+      {
+        \ucsf_color_error:n {#1}
+      }
+  }
+
+\ExplSyntaxOff
+
+\endinput
